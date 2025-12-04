@@ -1,0 +1,465 @@
+{
+  "info": {
+    "name": "Notification Preference Service",
+    "description": "API collection for testing the Notification Preference Service",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000",
+      "type": "string"
+    },
+    {
+      "key": "orgId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "userId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "groupId",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "topicId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": ["{{baseUrl}}"],
+              "path": ["health"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Organizations",
+      "item": [
+        {
+          "name": "Create Organization",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('orgId', jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TechCorp\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/organizations",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations"]
+            }
+          }
+        },
+        {
+          "name": "Get All Organizations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations"]
+            }
+          }
+        },
+        {
+          "name": "Get Organization by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/{{orgId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations", "{{orgId}}"]
+            }
+          }
+        },
+        {
+          "name": "Create User",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('userId', jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orgId\": \"{{orgId}}\",\n  \"email\": \"user@example.com\",\n  \"role\": \"CUSTOMER\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/organizations/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations", "users"]
+            }
+          }
+        },
+        {
+          "name": "Get Users in Organization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/organizations/{{orgId}}/users",
+              "host": ["{{baseUrl}}"],
+              "path": ["organizations", "{{orgId}}", "users"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification Groups",
+      "item": [
+        {
+          "name": "Create Notification Group",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('groupId', jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"orgId\": \"{{orgId}}\",\n  \"name\": \"Promotions\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/groups",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "groups"]
+            }
+          }
+        },
+        {
+          "name": "Get All Groups",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/groups",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "groups"]
+            }
+          }
+        },
+        {
+          "name": "Get Groups by Organization",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/groups?orgId={{orgId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "groups"],
+              "query": [
+                {
+                  "key": "orgId",
+                  "value": "{{orgId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Notification Topics",
+      "item": [
+        {
+          "name": "Create Topic",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "var jsonData = pm.response.json();",
+                  "pm.collectionVariables.set('topicId', jsonData.id);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"groupId\": \"{{groupId}}\",\n  \"name\": \"Weekly Newsletter\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/topics",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "topics"]
+            }
+          }
+        },
+        {
+          "name": "Get All Topics",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/topics",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "topics"]
+            }
+          }
+        },
+        {
+          "name": "Get Topics by Group",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/topics?groupId={{groupId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "topics"],
+              "query": [
+                {
+                  "key": "groupId",
+                  "value": "{{groupId}}"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "User Preferences",
+      "item": [
+        {
+          "name": "Get User Preferences",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/notifications/preferences/{{userId}}",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "preferences", "{{userId}}"]
+            }
+          }
+        },
+        {
+          "name": "Enable Group Preference",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"groupId\": \"{{groupId}}\",\n  \"isEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/preferences/group",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "preferences", "group"]
+            }
+          }
+        },
+        {
+          "name": "Disable Group Preference",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"groupId\": \"{{groupId}}\",\n  \"isEnabled\": false\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/preferences/group",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "preferences", "group"]
+            }
+          }
+        },
+        {
+          "name": "Enable Topic Channel (EMAIL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"channel\": \"EMAIL\",\n  \"isEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/preferences/topic",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "preferences", "topic"]
+            }
+          }
+        },
+        {
+          "name": "Enable Topic Channel (SMS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"channel\": \"SMS\",\n  \"isEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/preferences/topic",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "preferences", "topic"]
+            }
+          }
+        },
+        {
+          "name": "Enable Topic Channel (PUSH)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"channel\": \"PUSH\",\n  \"isEnabled\": true\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/preferences/topic",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "preferences", "topic"]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Permission Check",
+      "item": [
+        {
+          "name": "Check Permission (EMAIL)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"channel\": \"EMAIL\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/check-permission",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "check-permission"]
+            }
+          }
+        },
+        {
+          "name": "Check Permission (SMS)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"userId\": \"{{userId}}\",\n  \"topicId\": \"{{topicId}}\",\n  \"channel\": \"SMS\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/notifications/check-permission",
+              "host": ["{{baseUrl}}"],
+              "path": ["notifications", "check-permission"]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

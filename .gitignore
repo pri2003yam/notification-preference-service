@@ -1,0 +1,49 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+server.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test files
+coverage/
+
+# Misc
+*.pdf
+API_TESTING_GUIDE.md
+PROJECT_STATUS.md
+BROWSER_TEST.js
+quick-test.js
+quick-test.ts
+test-api.js
+test-api.mjs
+test-api.ps1
+test-api.ts
+test-apis.ps1
+test-curl.ps1
+test-simple.js
+
+# Lock files (optional - some prefer to keep)
+# package-lock.json
+*.pdf
+server.log
