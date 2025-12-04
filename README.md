@@ -9,6 +9,7 @@ A NestJS-based microservice for managing user notification preferences across or
 - [Quick Start](#quick-start)
 - [API Documentation](#api-documentation)
 - [Postman Testing](#postman-testing)
+- [Unit Tests](#unit-tests)
 - [Design Patterns](#design-patterns)
 - [Project Structure](#project-structure)
 
@@ -379,12 +380,40 @@ src/
 ## 🚀 Scripts
 
 ```bash
-npm start      # Start production server
-npm run dev    # Start development server
-npm run build  # Build TypeScript
-npm run lint   # Run ESLint
-npm run format # Run Prettier
+npm start       # Start production server
+npm run dev     # Start development server
+npm run build   # Build TypeScript
+npm test        # Run Jest unit tests (36 tests)
+npm run test:cov # Run tests with coverage
+npm run lint    # Run ESLint
+npm run format  # Run Prettier
 ```
+
+---
+
+## 🧪 Unit Tests
+
+The project includes comprehensive Jest unit tests for all services.
+
+```bash
+npm test
+```
+
+**Output:**
+```
+ PASS  src/organizations/organizations.service.spec.ts
+ PASS  src/notifications/notifications.service.spec.ts
+
+Test Suites: 2 passed, 2 total
+Tests:       36 passed, 36 total
+```
+
+### Test Coverage
+
+| Service | Tests | Coverage |
+|---------|-------|----------|
+| NotificationsService | 17 | checkPermission, preferences, groups, topics |
+| OrganizationsService | 19 | CRUD operations, user management |
 
 ---
 

@@ -9,10 +9,18 @@
     "build": "tsc",
     "lint": "eslint \"{src,apps,libs,test}/**/*.ts\" --fix",
     "format": "prettier --write \"src/**/*.ts\"",
+    "test": "jest",
+    "test:watch": "jest --watch",
+    "test:cov": "jest --coverage",
     "test:api": "ts-node src/tests/integration.test.ts",
-    "test": "node inline-test.js"
+    "test:inline": "node inline-test.js"
   },
-  "keywords": ["nestjs", "notifications", "preferences", "typescript"],
+  "keywords": [
+    "nestjs",
+    "notifications",
+    "preferences",
+    "typescript"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {
@@ -26,14 +34,18 @@
     "uuid": "^13.0.0"
   },
   "devDependencies": {
+    "@nestjs/testing": "^11.1.9",
     "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
     "@types/node": "^24.10.1",
     "@types/uuid": "^10.0.0",
     "@typescript-eslint/eslint-plugin": "^6.0.0",
     "@typescript-eslint/parser": "^6.0.0",
     "axios": "^1.13.2",
     "eslint": "^8.42.0",
+    "jest": "^30.2.0",
     "prettier": "^3.0.0",
+    "ts-jest": "^29.4.6",
     "ts-loader": "^9.5.4",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
