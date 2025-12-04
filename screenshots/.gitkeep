@@ -1,0 +1,9 @@
+# Screenshots Folder
+
+Add your Postman screenshots here:
+
+1. health-check.png          - Health Check endpoint (GET /health)
+2. check-permission-denied.png - Initial check showing allowed: false
+3. enable-group.png          - Enable group preference
+4. enable-topic.png          - Enable topic+channel preference  
+5. check-permission-allowed.png - Check showing allowed: true after enabling

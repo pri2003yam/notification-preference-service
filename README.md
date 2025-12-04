@@ -8,7 +8,7 @@ A NestJS-based microservice for managing user notification preferences across or
 - [Architecture](#architecture)
 - [Quick Start](#quick-start)
 - [API Documentation](#api-documentation)
-- [Testing](#testing)
+- [Postman Testing](#postman-testing)
 - [Design Patterns](#design-patterns)
 - [Project Structure](#project-structure)
 
@@ -85,7 +85,7 @@ checkPermission(userId, topicId, channel)
 
 ```bash
 # Clone the repository
-git clone <repository-url>
+git clone https://github.com/pri2003yam/notification-preference-service.git
 cd notification-preference-service
 
 # Install dependencies
@@ -100,102 +100,88 @@ npm start
 
 The server will start on `http://localhost:3000`
 
-### Development Mode
-
-```bash
-npm run dev
-```
-
 ## 📡 API Documentation
 
 ### Base URL: `http://localhost:3000`
 
-### Health Check
+### All Endpoints
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
 | GET | `/health` | Server health check |
-
-### Organizations
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
 | POST | `/organizations` | Create organization |
 | GET | `/organizations` | Get all organizations |
 | GET | `/organizations/:id` | Get organization by ID |
 | GET | `/organizations/:orgId/users` | Get users in organization |
 | POST | `/organizations/users` | Create user |
-
-### Notification Groups & Topics
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
 | POST | `/notifications/groups` | Create notification group |
-| GET | `/notifications/groups` | Get all groups (filter: `?orgId=xxx`) |
-| POST | `/notifications/topics` | Create topic under group |
-| GET | `/notifications/topics` | Get all topics (filter: `?groupId=xxx`) |
-
-### User Preferences
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| GET | `/notifications/preferences/:userId` | Get user's preferences |
+| GET | `/notifications/groups` | Get all groups |
+| POST | `/notifications/topics` | Create topic |
+| GET | `/notifications/topics` | Get all topics |
+| GET | `/notifications/preferences/:userId` | Get user preferences |
 | POST | `/notifications/preferences/group` | Enable/disable group |
 | POST | `/notifications/preferences/topic` | Enable/disable topic+channel |
-
-### Permission Check
-
-| Method | Endpoint | Description |
-|--------|----------|-------------|
 | POST | `/notifications/check-permission` | Check if notification allowed |
 
-### Request/Response Examples
+## 🧪 Postman Testing
 
-#### Create Organization
+### Import Collection
+
+1. Open Postman
+2. Click **Import**
+3. Upload `postman_collection.json` from this repository
+4. Start testing!
+
+---
+
+### Test Flow with Screenshots
+
+#### 1️⃣ Health Check
+**GET** `http://localhost:3000/health`
+
+<img src="./screenshots/health-check.png" alt="Health Check" width="800"/>
+
+*Expected Response:*
 ```json
-POST /organizations
 {
-  "name": "TechCorp"
-}
-
-Response:
-{
-  "id": "uuid",
-  "name": "TechCorp"
-}
-```
-
-#### Create User
-```json
-POST /organizations/users
-{
-  "orgId": "org-uuid",
-  "email": "user@example.com",
-  "role": "CUSTOMER"
-}
-```
-
-#### Create Notification Group
-```json
-POST /notifications/groups
-{
-  "orgId": "org-uuid",
-  "name": "Promotions"
+  "status": "ok",
+  "message": "Notification Preference Service is running"
 }
 ```
 
-#### Create Topic
+---
+
+#### 2️⃣ Check Permission (Default - DENIED)
+**POST** `http://localhost:3000/notifications/check-permission`
+
+<img src="./screenshots/check-permission-denied.png" alt="Check Permission Denied" width="800"/>
+
+*Request Body:*
 ```json
-POST /notifications/topics
 {
-  "groupId": "group-uuid",
-  "name": "Weekly Newsletter"
+  "userId": "user-uuid",
+  "topicId": "topic-uuid",
+  "channel": "EMAIL"
 }
 ```
 
-#### Enable Group Preference
+*Expected Response:*
 ```json
-POST /notifications/preferences/group
+{
+  "allowed": false,
+  "reason": "Topic xxx on channel EMAIL is not enabled for user xxx"
+}
+```
+
+---
+
+#### 3️⃣ Enable Group Preference
+**POST** `http://localhost:3000/notifications/preferences/group`
+
+<img src="./screenshots/enable-group.png" alt="Enable Group" width="800"/>
+
+*Request Body:*
+```json
 {
   "userId": "user-uuid",
   "groupId": "group-uuid",
@@ -203,9 +189,15 @@ POST /notifications/preferences/group
 }
 ```
 
-#### Enable Topic + Channel
+---
+
+#### 4️⃣ Enable Topic + Channel
+**POST** `http://localhost:3000/notifications/preferences/topic`
+
+<img src="./screenshots/enable-topic.png" alt="Enable Topic" width="800"/>
+
+*Request Body:*
 ```json
-POST /notifications/preferences/topic
 {
   "userId": "user-uuid",
   "topicId": "topic-uuid",
@@ -214,58 +206,36 @@ POST /notifications/preferences/topic
 }
 ```
 
-#### Check Permission
-```json
-POST /notifications/check-permission
-{
-  "userId": "user-uuid",
-  "topicId": "topic-uuid",
-  "channel": "EMAIL"
-}
+---
 
-Response:
+#### 5️⃣ Check Permission (ALLOWED ✅)
+**POST** `http://localhost:3000/notifications/check-permission`
+
+<img src="./screenshots/check-permission-allowed.png" alt="Check Permission Allowed" width="800"/>
+
+*Expected Response:*
+```json
 {
   "allowed": true,
   "reason": "Topic xxx on channel EMAIL is enabled for user xxx"
 }
 ```
 
-## 🧪 Testing
+---
 
-### Run Automated Tests
+### Test Summary
 
-```bash
-# Start the server first
-npm start
+| # | Test | Expected Result |
+|---|------|-----------------|
+| 1 | Health Check | `status: ok` |
+| 2 | Check Permission (initial) | `allowed: false` ❌ |
+| 3 | Enable Group | `isEnabled: true` |
+| 4 | Enable Topic+Channel | `isEnabled: true` |
+| 5 | Check Permission | `allowed: true` ✅ |
+| 6 | Disable Group | `isEnabled: false` |
+| 7 | Check Permission (override) | `allowed: false` ❌ |
 
-# In another terminal, run the test script
-node inline-test.js <userId> <groupId> <topicId>
-```
-
-Get the IDs from server startup logs.
-
-### Manual Testing with PowerShell
-
-```powershell
-# Health Check
-Invoke-RestMethod -Uri "http://localhost:3000/health"
-
-# Check Permission
-$body = @{userId="xxx"; topicId="xxx"; channel="EMAIL"} | ConvertTo-Json
-Invoke-RestMethod -Uri "http://localhost:3000/notifications/check-permission" -Method POST -Body $body -ContentType "application/json"
-```
-
-### Manual Testing with cURL
-
-```bash
-# Health Check
-curl http://localhost:3000/health
-
-# Create Organization
-curl -X POST http://localhost:3000/organizations \
-  -H "Content-Type: application/json" \
-  -d '{"name": "MyOrg"}'
-```
+---
 
 ## 🎨 Design Patterns
 
@@ -273,7 +243,7 @@ curl -X POST http://localhost:3000/organizations \
 Abstract data access layer allowing easy swap between in-memory and database storage.
 
 ```typescript
-// Interface
+// Interface - defines contract
 interface IGenericRepository<T> {
   create(data: T): Promise<T>;
   findById(id: string): Promise<T | null>;
@@ -282,9 +252,12 @@ interface IGenericRepository<T> {
 }
 
 // In-memory implementation
-class InMemoryRepository<T> implements IGenericRepository<T> { ... }
+class InMemoryRepository<T> implements IGenericRepository<T> {
+  private data: Map<string, T> = new Map();
+  // ... implementation
+}
 
-// Future: Database implementation
+// Future: Easily swap to database
 class PostgresRepository<T> implements IGenericRepository<T> { ... }
 ```
 
@@ -292,28 +265,49 @@ class PostgresRepository<T> implements IGenericRepository<T> { ... }
 NestJS DI container for loose coupling and testability.
 
 ```typescript
+@Global()
 @Module({
   providers: [
     { provide: 'UserRepository', useValue: new InMemoryRepository() },
+    { provide: 'OrganizationRepository', useValue: new InMemoryRepository() },
   ],
+  exports: ['UserRepository', 'OrganizationRepository'],
 })
+export class CommonModule {}
 ```
 
-### 3. DTO Pattern
-Data Transfer Objects with validation decorators.
+### 3. DTO Pattern with Validation
+Data Transfer Objects with class-validator decorators.
 
 ```typescript
-class CreateUserDto {
-  @IsEmail()
-  email: string;
+class CheckPermissionDto {
+  @IsString()
+  userId: string;
 
-  @IsEnum(Role)
-  role: Role;
+  @IsString()
+  topicId: string;
+
+  @IsEnum(Channel)
+  channel: Channel;
 }
 ```
 
 ### 4. Service Layer Pattern
 Business logic separated from controllers and data access.
+
+```typescript
+@Controller('notifications')
+export class NotificationsController {
+  constructor(private readonly notificationsService: NotificationsService) {}
+
+  @Post('check-permission')
+  async checkPermission(@Body() dto: CheckPermissionDto) {
+    return this.notificationsService.checkPermission(dto.userId, dto.topicId, dto.channel);
+  }
+}
+```
+
+---
 
 ## 📁 Project Structure
 
@@ -331,8 +325,8 @@ src/
 │   │   ├── update-group-preference.dto.ts
 │   │   └── update-topic-channel-preference.dto.ts
 │   ├── enums/                   # Enumerations
-│   │   ├── channel.enum.ts
-│   │   └── role.enum.ts
+│   │   ├── channel.enum.ts      # EMAIL, SMS, PUSH, etc.
+│   │   └── role.enum.ts         # ADMIN, CUSTOMER
 │   ├── interfaces/              # TypeScript interfaces
 │   │   ├── notification-group.interface.ts
 │   │   ├── notification-topic.interface.ts
@@ -346,35 +340,53 @@ src/
 │   │   ├── in-memory-user-group-preference.repository.ts
 │   │   └── in-memory-user-topic-preference.repository.ts
 │   └── services/
-│       └── seeding.service.ts   # Test data seeding
+│       └── seeding.service.ts   # Auto-seeds test data on startup
 ├── health/                      # Health check module
 │   ├── health.controller.ts
 │   └── health.module.ts
-├── notifications/               # Notifications module
+├── notifications/               # Core notifications module
 │   ├── notifications.controller.ts
 │   ├── notifications.module.ts
-│   └── notifications.service.ts
-├── organizations/               # Organizations module
-│   ├── organizations.controller.ts
-│   ├── organizations.module.ts
-│   └── organizations.service.ts
-└── tests/                       # Integration tests
-    └── integration.test.ts
+│   └── notifications.service.ts # Permission logic here
+└── organizations/               # Organizations module
+    ├── organizations.controller.ts
+    ├── organizations.module.ts
+    └── organizations.service.ts
 ```
+
+---
 
 ## 🔧 Configuration
 
 ### Available Channels
-- `EMAIL`
-- `SMS`
-- `PUSH`
-- `IN_APP`
-- `CHAT`
-- `WHATSAPP`
+| Channel | Value |
+|---------|-------|
+| Email | `EMAIL` |
+| SMS | `SMS` |
+| Push Notification | `PUSH` |
+| In-App | `IN_APP` |
+| Chat | `CHAT` |
+| WhatsApp | `WHATSAPP` |
 
 ### User Roles
-- `ADMIN`
-- `CUSTOMER`
+| Role | Value |
+|------|-------|
+| Admin | `ADMIN` |
+| Customer | `CUSTOMER` |
+
+---
+
+## 🚀 Scripts
+
+```bash
+npm start      # Start production server
+npm run dev    # Start development server
+npm run build  # Build TypeScript
+npm run lint   # Run ESLint
+npm run format # Run Prettier
+```
+
+---
 
 ## 📝 License
 
@@ -382,4 +394,4 @@ ISC
 
 ## 👤 Author
 
-Backend Assignment Submission
+**Priyam Raj Jha** - Backend Assignment Submission
